@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة وصال الخير | دعم الفقراء والمحتاجين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --green: #1b4332; --gold: #c2974d; --red: #e60000; }
+        body { margin: 0; font-family: 'Cairo', sans-serif; background: #0b1a14; color: #333; overflow-x: hidden; }
+
+        /* --- منتاج الدخول --- */
+        #intro {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--green); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .intro-logo { font-family: 'Aref Ruqaa', serif; font-size: 55px; color: var(--gold); }
+
+        /* --- خلفية الفيديو --- */
+        #bg-video { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -100; filter: brightness(30%); }
+
+        .main-wrapper { padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; position: relative; z-index: 1; }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            width: 100%; max-width: 500px; border-radius: 35px; overflow: hidden; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6); margin-top: 20px;
+        }
+
+        .header-bg { background: var(--green); padding: 25px; color: white; text-align: center; }
+
+        .images-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+        .img-box { 
+            position: relative; border-radius: 18px; overflow: hidden; height: 160px; 
+            border: 3px solid var(--gold); transition: 0.3s; cursor: pointer;
+        }
+        .img-box:hover { animation: wobble 0.5s ease; }
+        @keyframes wobble {
+            0% { transform: rotate(0); } 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } 100% { transform: rotate(0); }
+        }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .img-label { position: absolute; bottom: 0; background: rgba(27, 67, 50, 0.9); width: 100%; color: white; font-size: 13px; padding: 8px 0; text-align: center; font-weight: bold; }
+
+        .sad-story { padding: 20px; background: #fff5f5; border-right: 6px solid var(--red); margin: 0 20px 20px; font-size: 16px; line-height: 1.8; border-radius: 0 15px 15px 0; }
+
+        .progress-container { padding: 0 25px; margin-bottom: 25px; }
+        .bar-outline { background: #eee; height: 35px; border-radius: 20px; overflow: hidden; }
+        .bar-fill { background: linear-gradient(90deg, #1b4332, #2d6a4f); height: 100%; width: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; }
+
+        .voda-box { background: #fdf2f2; border: 2px solid var(--red); margin: 0 20px 25px; padding: 25px; border-radius: 25px; text-align: center; }
+        .number-text { font-size: 28px; font-weight: 900; color: #333; display: block; margin: 12px 0; }
+        
+        .btn-action { width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; transition: 0.3s; font-family: 'Cairo'; }
+        .btn-copy { background: var(--red); color: white; }
+        .btn-wa { background: #25d366; color: white; text-decoration: none; display: block; }
+    </style>
+</head>
+<body>
+
+<div id="intro">
+    <div class="intro-logo">وصال الخير</div>
+</div>
+
+<video autoplay loop muted playsinline id="bg-video">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-charity-food-distribution-to-poor-people-41443-large.mp4" type="video/mp4">
+</video>
+
+<div class="main-wrapper">
+    <div class="card">
+        <div class="header-bg">
+            <h1 style="margin: 0; font-size: 32px;">وصال الخير</h1>
+            <p style="margin: 5px 0 0; color: var(--gold); font-weight: bold;">نصل بالخير إلى مستحقيه</p>
+        </div>
+
+        <div class="images-grid">
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400" alt="حالة محتاجة">
+                <div class="img-label">إطعام صائم</div>
+            </div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400" alt="شنط رمضان">
+                <div class="img-label">شنط رمضان الخيرية</div>
+            </div>
+        </div>
+
+        <div class="sad-story">
+            <strong>رسالة من القلب..</strong><br>
+            "خلف الأبواب المغلقة، يسكن العوز قلوباً لا تشكو إلا لخالقها. حاجتهم ليست مجرد طعام، بل هي طمأنينة بأن هناك قلوباً رحيمة لم تنسهم. كن أنت اليد التي تمسح دمعة الفقير."
+        </div>
+
+        <div class="progress-container">
+            <p style="font-size: 14px; font-weight: 900; margin-bottom: 8px; color: var(--green);">اكتمل 200 وجبة من أصل 400 ومستنيين دعمكم</p>
+            <div class="bar-outline">
+                <div class="bar-fill">50%</div>
+            </div>
+        </div>
+
+        <div class="voda-box">
+            <p>فودافون كاش 🔴</p>
+            <span class="number-text" id="phoneNum">01068138120</span>
+            <button class="btn-action btn-copy" onclick="copyNum()">نسخ الرقم للتبرع</button>
+            <a href="https://wa.me/201068138120" class="btn-action btn-wa">إرسال صورة التحويل (واتساب)</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        setTimeout(() => { document.getElementById('intro').style.transform = 'translateY(-100%)'; }, 2000);
+    };
+
+    function copyNum() {
+        const num = document.getElementById('phoneNum').innerText;
+        navigator.clipboard.writeText(num);
+        alert("تم نسخ الرقم بنجاح.. جزاكم الله خيراً");
+    }
+</script>
+
+</body>
+</html>
